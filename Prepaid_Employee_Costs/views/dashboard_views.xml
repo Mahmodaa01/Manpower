@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Dashboard View - Using Form View with Dashboard Elements -->
+        <record id="view_prepaid_employee_costs_dashboard" model="ir.ui.view">
+            <field name="name">prepaid.employee.costs.dashboard</field>
+            <field name="model">prepaid.employee.record</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Prepaid Employee Costs Dashboard">
+                    <div class="oe_dashboard">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="panel panel-info">
+                                    <div class="panel-heading">
+                                        <h3 class="panel-title">Total Prepaid Costs</h3>
+                                    </div>
+                                    <div class="panel-body">
+                                        <field name="total_amount" widget="monetary" readonly="1"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="panel panel-success">
+                                    <div class="panel-heading">
+                                        <h3 class="panel-title">Recognized Amount</h3>
+                                    </div>
+                                    <div class="panel-body">
+                                        <field name="recognized_amount" widget="monetary" readonly="1"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="panel panel-warning">
+                                    <div class="panel-heading">
+                                        <h3 class="panel-title">Remaining Amount</h3>
+                                    </div>
+                                    <div class="panel-body">
+                                        <field name="remaining_amount" widget="monetary" readonly="1"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="panel panel-primary">
+                                    <div class="panel-heading">
+                                        <h3 class="panel-title">Progress</h3>
+                                    </div>
+                                    <div class="panel-body">
+                                        <field name="progress_percentage" widget="progressbar" readonly="1"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <!-- Graph View -->
+        <record id="view_prepaid_employee_record_graph" model="ir.ui.view">
+            <field name="name">prepaid.employee.record.graph</field>
+            <field name="model">prepaid.employee.record</field>
+            <field name="type">graph</field>
+            <field name="arch" type="xml">
+                <graph string="Prepaid Employee Costs Analysis" type="bar">
+                    <field name="total_amount" type="measure"/>
+                    <field name="recognized_amount" type="measure"/>
+                    <field name="remaining_amount" type="measure"/>
+                    <field name="employee_id" type="row"/>
+                </graph>
+            </field>
+        </record>
+
+        <!-- Pivot View -->
+        <record id="view_prepaid_employee_record_pivot" model="ir.ui.view">
+            <field name="name">prepaid.employee.record.pivot</field>
+            <field name="model">prepaid.employee.record</field>
+            <field name="type">pivot</field>
+            <field name="arch" type="xml">
+                <pivot string="Prepaid Employee Costs Analysis">
+                    <field name="total_amount" type="measure"/>
+                    <field name="recognized_amount" type="measure"/>
+                    <field name="remaining_amount" type="measure"/>
+                    <field name="employee_id" type="row"/>
+                    <field name="department_id" type="col"/>
+                    <field name="state" type="col"/>
+                </pivot>
+            </field>
+        </record>
+
+        <!-- Calendar View -->
+        <record id="view_prepaid_employee_record_calendar" model="ir.ui.view">
+            <field name="name">prepaid.employee.record.calendar</field>
+            <field name="model">prepaid.employee.record</field>
+            <field name="type">calendar</field>
+            <field name="arch" type="xml">
+                <calendar string="Prepaid Employee Records Calendar" 
+                         date_start="start_date" 
+                         date_stop="end_date" 
+                         color="state">
+                    <field name="name"/>
+                    <field name="employee_id"/>
+                    <field name="total_amount"/>
+                    <field name="state"/>
+                </calendar>
+            </field>
+        </record>
+
+        <!-- Dashboard Action -->
+        <record id="action_prepaid_employee_costs_dashboard" model="ir.actions.act_window">
+            <field name="name">Prepaid Employee Costs Dashboard</field>
+            <field name="res_model">prepaid.employee.record</field>
+            <field name="view_mode">kanban,list,form,graph,pivot,calendar</field>
+            <field name="context">{'search_default_running': 1}</field>
+        </record>
+
+    </data>
+</odoo>

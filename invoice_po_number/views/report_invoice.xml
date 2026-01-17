@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="arabic_english_invoice_po_number" inherit_id="l10n_sa.arabic_english_invoice">
+        <xpath expr="//div[@class='mb-2']" position="replace">
+            <div class="mb-2 d-flex justify-content-between">
+                <!-- First Paragraph -->
+                <p class="lh-sm" t-if="o.company_id.display_invoice_amount_total_words"> Total
+                    amount in words: <br />
+                    <span class="text-muted" t-field="o.amount_total_words" />
+                </p>
+
+                <!-- Second Paragraph -->
+                <p class="text-end lh-sm" t-if="o.company_id.display_invoice_amount_total_words">
+                    المبلغ الإجمالي <br />
+                    <span class="text-muted"
+                        t-out="o._num2words(o.amount_total, 'ar_001')" />
+                </p>
+            </div>
+        </xpath>
+
+        <!-- Add PO Number field after invoice_origin in the information section -->
+        <xpath expr="//div[@name='invoice_date']" position="replace">
+            <div class="row" name="invoice_date">
+                <div class="col-2">
+                    <strong style="white-space:nowrap">Invoice Date:</strong>
+                </div>
+                <div class="col-2">
+                    <span t-field="o.invoice_date" />
+                </div>
+                <div class="col-2 text-end pe-2">
+                    <strong style="white-space:nowrap">: تاريخ الفاتورة</strong>
+                </div>
+
+                <t t-if="o.po_number and o.move_type == 'out_invoice'" name="project_id">
+                    <div class="col-2 ps-2">
+                        <strong style="white-space:nowrap">Project:</strong>
+                    </div>
+                    <div class="col-2">
+                        <span t-field="o.project_id" />
+                    </div>
+                    <div class="col-2 text-end">
+                        <strong style="white-space:nowrap">:المشروع</strong>
+                    </div>
+                </t>
+            </div>
+        </xpath>
+
+        <xpath expr="//div[@name='due_date']" position="replace">
+            <div class="row" name="due_date">
+                <!-- <div class="col-2">
+                    <strong style="white-space:nowrap">Invoice Period:
+                    </strong>
+                </div>
+                <div class="col-2">
+                    <span t-field="o.invoice_period" />
+                </div>
+                <div class="col-2 text-end pe-2">
+                    <strong style="white-space:nowrap">:
+                        فترة الفاتورة
+                    </strong>
+                </div> -->
+                <div class="col-2">
+                    <strong style="white-space:nowrap">PO Expire Date:</strong>
+                </div>
+                <div class="col-1">
+                    <span t-field="o.po_expire_date" />
+                </div>
+                <div class="col-3 text-end pe-2">
+                    <strong style="white-space:nowrap">:
+                        تاريخ انتهاء أمر الشراء
+                    </strong>
+                </div>
+
+                <t t-if="o.po_number and o.move_type == 'out_invoice'" name="po_number">
+                    <div class="col-2 ps-2">
+                        <strong style="white-space:nowrap">PO Number:</strong>
+                    </div>
+                    <div class="col-2">
+                        <span t-field="o.po_number" />
+                    </div>
+                    <div class="col-2 text-end">
+                        <strong style="white-space:nowrap">:
+                            رقم أمر الشراء
+                        </strong>
+                    </div>
+                </t>
+            </div>
+        </xpath>
+
+        <xpath expr="//div[@name='delivery_date']" position="replace">
+            <div class="row" name="delivery_date">
+                <t t-if="o.po_number and o.move_type == 'out_invoice'" name="po_expire_date">
+
+                </t>
+            </div>
+        </xpath>
+
+        <xpath expr="//div[@name='delivery_date']" position="after">
+            <div class="row col-12" name="service_description">
+                <div class="col-2">
+                    <strong style="white-space:nowrap">Service Description:
+                    </strong>
+                </div>
+                <div class="col-10">
+                    <span t-field="o.service_description" />
+                </div>
+                <!-- <div class="col-2 text-end">
+                    <strong style="white-space:nowrap">:
+                        وصف الخدمة
+                    </strong>
+                </div> -->
+            </div>
+        </xpath>
+    </template>
+
+    <!-- <template id="arabic_english_invoice_qr_code"
+        inherit_id="l10n_gcc_invoice.arabic_english_invoice">
+        <xpath expr="//t[@t-set='address']/following-sibling::t" position="replace">
+            <div />
+        </xpath> -->
+<!--         <xpath expr="//div[@id='total']" position="inside">
+            <div class="col-6" name="qr_code_and_shipping_address">
+                <div class="row">
+                    <div class="col-4"></div>
+                    <div class="col-8">
+                        <t t-if="o.l10n_sa_qr_code_str and o.edi_state == 'sent'">
+                            <img class="d-block"
+                                t-att-src="'/report/barcode/?barcode_type=%s&amp;value=%s&amp;width=%s&amp;height=%s' % ('QR',
+                            quote_plus(o.l10n_sa_qr_code_str), 200, 200)"
+                                alt="QR Code"
+                                style="max-width: 200px;" />
+                        </t>
+                    </div>
+                </div> -->
+                <!-- <div class="col-6"
+                    t-if="o.partner_shipping_id and (o.partner_shipping_id != o.partner_id)"
+                    groups="account.group_delivery_invoice_address" name="shipping_address_block">
+                    <strong class="d-block mt-3">Shipping Address:</strong>
+                    <div t-field="o.partner_shipping_id"
+                        t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}' />
+                </div> -->
+            <!-- </div> -->
+        <!-- </xpath> -->
+    <!-- </template> -->
+
+
+
+</odoo>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Wizard Form View -->
+        <record id="view_fix_over_recognition_wizard_form" model="ir.ui.view">
+            <field name="name">fix.over.recognition.wizard.form</field>
+            <field name="model">fix.over.recognition.wizard</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Fix Over-Recognition Issues">
+                    <header>
+                        <button name="action_fix_all_records" type="object" string="Fix All Over-Recognition Issues" class="btn-primary"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>Fix Over-Recognition Issues</h1>
+                        </div>
+                        
+                        <div class="alert alert-warning" role="alert">
+                            <h4>What This Tool Does:</h4>
+                            <ul>
+                                <li><strong>Finds</strong> all prepaid employee records with over-recognition issues</li>
+                                <li><strong>Resets</strong> problematic recognition entries</li>
+                                <li><strong>Creates</strong> proper monthly recognition entries</li>
+                                <li><strong>Fixes</strong> the amounts to show correct values</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="alert alert-info" role="alert">
+                            <h4>Expected Results After Fix:</h4>
+                            <ul>
+                                <li><strong>Total Prepaid Costs:</strong> 12,000.00 (correct)</li>
+                                <li><strong>Recognized Amount:</strong> 1,000.00 (first month only)</li>
+                                <li><strong>Remaining Amount:</strong> 11,000.00 (correct)</li>
+                                <li><strong>Progress:</strong> 8.33% (correct)</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="alert alert-success" role="alert">
+                            <h4>Safe to Use:</h4>
+                            <p>This tool only affects records with over-recognition issues. Records with correct amounts will not be changed.</p>
+                        </div>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Wizard Action -->
+        <record id="action_fix_over_recognition_wizard" model="ir.actions.act_window">
+            <field name="name">Fix Over-Recognition Issues</field>
+            <field name="res_model">fix.over.recognition.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="view_id" ref="view_fix_over_recognition_wizard_form"/>
+        </record>
+
+    </data>
+</odoo>

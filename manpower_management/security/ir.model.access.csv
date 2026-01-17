@@ -1,0 +1,17 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_employee_assignment,employee.assignment,model_employee_assignment,base.group_user,1,0,0,0
+access_employee_assignment_lines,employee.assignment.line,model_employee_assignment_line,base.group_user,1,1,1,1
+access_employee_assignment_hr,employee.assignment,model_employee_assignment,hr.group_hr_manager,1,1,1,1
+access_employee_assignment_hr_sales,employee.assignment,model_employee_assignment,sales_team.group_sale_manager,1,1,1,0
+access_assignment_invoice_wizard,assignment.invoice.wizard,model_assignment_invoice_wizard,base.group_user,1,1,1,0
+access_assignment_invoice_wizard_hr,assignment.invoice.wizard,model_assignment_invoice_wizard,hr.group_hr_manager,1,1,1,1
+access_assignment_invoice_wizard_sales,assignment.invoice.wizard,model_assignment_invoice_wizard,sales_team.group_sale_manager,1,1,1,1
+access_manpower_project,manpower.project,model_manpower_project,base.group_user,1,0,0,0
+access_manpower_project_hr,manpower.project,model_manpower_project,hr.group_hr_manager,1,1,1,1
+access_manpower_project_sales,manpower.project,model_manpower_project,sales_team.group_sale_manager,1,1,1,1
+access_project_tag,project.tag,model_project_tag,base.group_user,1,0,0,0
+access_project_tag_hr,project.tag,model_project_tag,hr.group_hr_manager,1,1,1,1
+access_project_tag_sales,project.tag,model_project_tag,sales_team.group_sale_manager,1,1,1,1
+access_manpower_dashboard,manpower.dashboard,model_manpower_dashboard,base.group_user,1,0,0,0
+access_manpower_dashboard_hr,manpower.dashboard,model_manpower_dashboard,hr.group_hr_manager,1,1,1,1
+access_manpower_dashboard_sales,manpower.dashboard,model_manpower_dashboard,sales_team.group_sale_manager,1,1,1,1

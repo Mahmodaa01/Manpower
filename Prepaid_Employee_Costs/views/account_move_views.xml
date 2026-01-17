@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Vendor Bill Form View Extension -->
+        <record id="view_account_move_form_prepaid" model="ir.ui.view">
+            <field name="name">account.move.form.prepaid</field>
+            <field name="model">account.move</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="account.view_move_form" />
+            <field name="arch" type="xml">
+                <!-- Add prepaid cost fields to the form -->
+                <xpath expr="//field[@name='partner_shipping_id']" position="before">
+                    <field name="is_prepaid_cost" widget="boolean_toggle"
+                        invisible="move_type != 'in_invoice'" readonly="state != 'draft'"/>
+                </xpath>
+
+                <xpath expr="//field[@name='is_prepaid_cost']" position="after">
+                    <field name="is_employee_prepaid" invisible="not is_prepaid_cost" readonly="state != 'draft'"/>
+                    <field name="prepaid_employee_id" invisible="not is_prepaid_cost or not is_employee_prepaid"
+                        required="is_prepaid_cost and is_employee_prepaid" readonly="state != 'draft'" />
+                    <field name="prepaid_partner_id" invisible="not is_prepaid_cost or not is_employee_prepaid"
+                        readonly="is_prepaid_cost and is_employee_prepaid" />
+                    <field name="prepaid_cost_model_id" invisible="not is_prepaid_cost"
+                        required="is_prepaid_cost" readonly="state != 'draft'"
+                        domain="[('cost_type', 'in', ['both', 'employee' if is_employee_prepaid else 'non_employee'])]" />
+                </xpath>
+
+                <!-- Add prepaid amount field -->
+                <xpath expr="//field[@name='amount_residual']" position="after">
+                    <field name="prepaid_amount" invisible="not is_prepaid_cost" />
+                </xpath>
+
+                <!-- Add buttons for prepaid record actions -->
+                <xpath expr="//button[@name='action_post']" position="after">
+                    <button name="action_view_prepaid_record" type="object"
+                        string="View Prepaid Record" class="btn-secondary"
+                        invisible="not has_prepaid_record" />
+                </xpath>
+
+                <!-- Add prepaid record info in chatter -->
+
+            </field>
+        </record>
+
+        <!-- Vendor Bill Tree View Extension -->
+        <record id="view_account_move_tree_prepaid" model="ir.ui.view">
+            <field name="name">account.move.tree.prepaid</field>
+            <field name="model">account.move</field>
+            <field name="type">list</field>
+            <field name="inherit_id" ref="account.view_move_tree" />
+            <field name="arch" type="xml">
+                <!-- Add prepaid cost column -->
+                <xpath expr="//field[@name='amount_total_signed']" position="after">
+                    <field name="is_prepaid_cost" optional="hide" />
+                    <field name="is_employee_prepaid" optional="hide" />
+                    <field name="prepaid_employee_id" optional="hide" />
+                    <field name="prepaid_partner_id" optional="hide" />
+                    <field name="prepaid_amount" optional="hide" />
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Vendor Bill Search View Extension -->
+        <record id="view_account_move_search_prepaid" model="ir.ui.view">
+            <field name="name">account.move.search.prepaid</field>
+            <field name="model">account.move</field>
+            <field name="type">search</field>
+            <field name="inherit_id" ref="account.view_account_move_filter" />
+            <field name="arch" type="xml">
+                <!-- Add prepaid cost search fields -->
+                <xpath expr="//field[@name='partner_id']" position="after">
+                    <field name="prepaid_employee_id" />
+                    <field name="prepaid_partner_id" />
+                    <field name="prepaid_cost_model_id" />
+                </xpath>
+
+                <!-- Add prepaid cost filters -->
+                <xpath expr="//filter[@name='sales']" position="after">
+                    <filter string="Prepaid Costs" name="prepaid_costs"
+                        domain="[('is_prepaid_cost', '=', True)]" />
+                    <filter string="Employee Prepaid Costs" name="prepaid_employee_costs"
+                        domain="[('is_prepaid_cost', '=', True), ('is_employee_prepaid', '=', True)]" />
+                    <filter string="Non-Employee Prepaid Costs" name="prepaid_non_employee_costs"
+                        domain="[('is_prepaid_cost', '=', True), ('is_employee_prepaid', '=', False)]" />
+                </xpath>
+
+                <!-- Add group by options -->
+                <xpath expr="//filter[@name='partner']" position="after">
+                    <filter string="Employee" name="groupby_prepaid_employee"
+                        context="{'group_by': 'prepaid_employee_id'}" />
+                    <filter string="Partner" name="groupby_prepaid_partner"
+                        context="{'group_by': 'prepaid_partner_id'}" />
+                    <filter string="Prepaid Model" name="groupby_prepaid_model"
+                        context="{'group_by': 'prepaid_cost_model_id'}" />
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

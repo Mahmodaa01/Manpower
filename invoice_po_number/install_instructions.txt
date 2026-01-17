@@ -1,0 +1,37 @@
+INVOICE PO NUMBER MODULE - INSTALLATION INSTRUCTIONS
+====================================================
+
+1. INSTALLATION STEPS:
+   - Copy this module to your Odoo custom_addons directory
+   - Restart your Odoo server
+   - Go to Apps menu in Odoo
+   - Remove the "Apps" filter to see all modules
+   - Search for "Invoice PO Number"
+   - Click Install
+
+2. POST-INSTALLATION:
+   - Go to Accounting > Customers > Invoices
+   - Create a new customer invoice
+   - You should see the "PO Number" field in the form
+   - Enter a PO Number and save
+   - Print the invoice to see the PO Number in the PDF report
+
+3. VERIFICATION:
+   - The PO Number field should only appear for customer invoices (out_invoice)
+   - The field should not appear for vendor bills (in_invoice)
+   - The PO Number should appear in both English and Arabic in the PDF report
+
+4. TROUBLESHOOTING:
+   - If the field doesn't appear, try refreshing your browser
+   - If the module doesn't install, check that all dependencies are installed
+   - Make sure the Saudi Arabia accounting module (l10n_sa) is installed
+
+5. DEPENDENCIES:
+   - account (base accounting module)
+   - l10n_sa (Saudi Arabia accounting module)
+   - l10n_gcc_invoice (GCC invoice template)
+
+6. COMPATIBILITY:
+   - Odoo 18.0
+   - Saudi Arabia accounting module
+   - GCC invoice templates 

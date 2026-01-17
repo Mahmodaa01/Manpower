@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Main Menu -->
+        <menuitem id="menu_prepaid_employee_costs_root" 
+                  name="Prepaid Costs" 
+                  parent="accountant.menu_accounting" 
+                  sequence="8"/>
+
+        <!-- Employee Records Menu -->
+        <menuitem id="menu_prepaid_employee_costs_records" 
+                  name="Employee Prepaid Records" 
+                  parent="menu_prepaid_employee_costs_root" 
+                  action="action_prepaid_employee_record_list" 
+                  sequence="20"/>
+
+        <!-- Non-Employee Records Menu -->
+        <menuitem id="menu_prepaid_non_employee_costs_records" 
+                  name="Non-Employee Prepaid Records" 
+                  parent="menu_prepaid_employee_costs_root" 
+                  action="action_prepaid_non_employee_record" 
+                  sequence="30"/>
+
+        <!-- Configuration Menu -->
+        <menuitem id="menu_prepaid_employee_costs_config" 
+                  name="Configuration" 
+                  parent="menu_prepaid_employee_costs_root" 
+                  sequence="90"/>
+
+        <!-- Models Menu -->
+        <menuitem id="menu_prepaid_cost_models" 
+                  name="Prepaid Cost Models" 
+                  parent="menu_prepaid_employee_costs_config" 
+                  action="action_prepaid_cost_model" 
+                  sequence="10"/>
+        
+        <!-- Test Cron Job Server Action -->
+        <record id="action_test_cron_recognition" model="ir.actions.server">
+            <field name="name">Test Cron Recognition</field>
+            <field name="model_id" ref="model_prepaid_employee_record"/>
+            <field name="state">code</field>
+            <field name="code">model.action_test_cron_recognition()</field>
+        </record>
+        
+
+        
+        <!-- Test Cron Menu -->
+        <menuitem id="menu_prepaid_employee_costs_test_cron" 
+                  name="Test Cron Recognition" 
+                  parent="menu_prepaid_employee_costs_root" 
+                  action="action_test_cron_recognition"
+                  sequence="50"/>
+        
+
+
+    </data>
+</odoo>

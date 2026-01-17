@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_res_partner_form_manpower" model="ir.ui.view">
+        <field name="name">res.partner.form.manpower</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form" />
+        <field name="arch" type="xml">
+            <field name="category_id" position="after">
+                <field name="assigned_employees_count" readonly="1" />
+                <field name="active_assignments" readonly="1" />
+            </field>
+        </field>
+    </record>
+
+    <!-- Custom view for clients with assigned employees only -->
+    <record id="view_res_partner_list_clients" model="ir.ui.view">
+        <field name="name">res.partner.list.clients</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name" />
+                <field name="phone" />
+                <field name="email" />
+                <field name="assigned_employees_count" class="text-center" />
+                <field name="city" />
+                <field name="country_id" />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_res_partner_search_clients" model="ir.ui.view">
+        <field name="name">res.partner.search.clients</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="email" />
+                <field name="phone" />
+                <field name="country_id" />
+                <filter string="Companies" name="companies" domain="[('is_company', '=', True)]" />
+                <filter string="With Assigned Employees" name="with_employees"
+                    domain="[('assigned_employees_count', '>', 0)]" />
+                <filter string="No Assigned Employees" name="without_employees"
+                    domain="[('assigned_employees_count', '=', 0)]" />
+                <group expand="0" string="Group By">
+                    <filter string="Country" name="country" context="{'group_by': 'country_id'}" />
+                    <filter string="Company Type" name="company_type"
+                        context="{'group_by': 'is_company'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+
+</odoo> 

@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Prepaid Cost Model Tree View -->
+        <record id="view_prepaid_cost_model_tree" model="ir.ui.view">
+            <field name="name">prepaid.cost.model.tree</field>
+            <field name="model">prepaid.cost.model</field>
+            <field name="type">list</field>
+            <field name="arch" type="xml">
+                <list string="Prepaid Cost Models">
+                    <field name="name"/>
+                    <field name="cost_type"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <field name="duration_months"/>
+                    <field name="recognition_method"/>
+                    <field name="prepaid_account_id"/>
+                    <field name="expense_account_id"/>
+                    <field name="prepaid_employee_record_count"/>
+                    <field name="prepaid_non_employee_record_count"/>
+                    <field name="total_prepaid_record_count"/>
+                    <field name="active"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Prepaid Cost Model Form View -->
+        <record id="view_prepaid_cost_model_form" model="ir.ui.view">
+            <field name="name">prepaid.cost.model.form</field>
+            <field name="model">prepaid.cost.model</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Prepaid Cost Model">
+                    <header>
+                        <button name="action_view_all_prepaid_records" type="object" string="View All Records" class="btn-primary"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_view_prepaid_employee_records" type="object" class="oe_stat_button" icon="fa-users">
+                                <field name="prepaid_employee_record_count" widget="statinfo" string="Employee Records"/>
+                            </button>
+                            <button name="action_view_prepaid_non_employee_records" type="object" class="oe_stat_button" icon="fa-building">
+                                <field name="prepaid_non_employee_record_count" widget="statinfo" string="Non-Employee Records"/>
+                            </button>
+                        </div>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Model Name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="company_id" groups="base.group_multi_company"/>
+                                <field name="cost_type"/>
+                                <field name="active"/>
+                                <field name="recognition_method"/>
+                                <field name="duration_months"/>
+                            </group>
+                            <group>
+                                <field name="prepaid_account_id"/>
+                                <field name="expense_account_id"/>
+                                <field name="journal_id"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group>
+                            </group>
+                            <group>
+                                <field name="description"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Employee Records" name="employee_records" invisible="cost_type == 'non_employee'">
+                                <field name="prepaid_employee_record_ids" readonly="1">
+                                    <list>
+                                        <field name="employee_id"/>
+                                        <field name="vendor_id"/>
+                                        <field name="total_amount"/>
+                                        <field name="state"/>
+                                        <field name="start_date"/>
+                                        <field name="end_date"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="Non-Employee Records" name="non_employee_records" invisible="cost_type == 'employee'">
+                                <field name="prepaid_non_employee_record_ids" readonly="1">
+                                    <list>
+                                        <field name="partner_id"/>
+                                        <field name="vendor_id"/>
+                                        <field name="total_amount"/>
+                                        <field name="state"/>
+                                        <field name="start_date"/>
+                                        <field name="end_date"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Prepaid Cost Model Search View -->
+        <record id="view_prepaid_cost_model_search" model="ir.ui.view">
+            <field name="name">prepaid.cost.model.search</field>
+            <field name="model">prepaid.cost.model</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Prepaid Cost Models">
+                    <field name="name"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <field name="prepaid_account_id"/>
+                    <field name="expense_account_id"/>
+                    <separator/>
+                    <filter string="Active" name="active" domain="[('active', '=', True)]"/>
+                    <filter string="Inactive" name="inactive" domain="[('active', '=', False)]"/>
+                    <separator/>
+                    <filter string="Employee Costs" name="employee_costs" domain="[('cost_type', 'in', ['employee', 'both'])]"/>
+                    <filter string="Non-Employee Costs" name="non_employee_costs" domain="[('cost_type', 'in', ['non_employee', 'both'])]"/>
+                    <filter string="Both Types" name="both_types" domain="[('cost_type', '=', 'both')]"/>
+                    <group expand="0" string="Group By">
+                        <filter string="Cost Type" name="cost_type" context="{'group_by': 'cost_type'}"/>
+                        <filter string="Company" name="company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+                        <filter string="Recognition Method" name="method" context="{'group_by': 'recognition_method'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Prepaid Cost Model Kanban View -->
+        <record id="view_prepaid_cost_model_kanban" model="ir.ui.view">
+            <field name="name">prepaid.cost.model.kanban</field>
+            <field name="model">prepaid.cost.model</field>
+            <field name="type">kanban</field>
+            <field name="arch" type="xml">
+                <kanban string="Prepaid Cost Models">
+                    <field name="name"/>
+                    <field name="cost_type"/>
+                    <field name="duration_months"/>
+                    <field name="recognition_method"/>
+                    <field name="prepaid_employee_record_count"/>
+                    <field name="prepaid_non_employee_record_count"/>
+                    <field name="total_prepaid_record_count"/>
+                    <field name="active"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_card oe_kanban_global_click">
+                                <div class="oe_kanban_content">
+                                    <div class="o_kanban_record_top">
+                                        <div class="o_kanban_record_headings">
+                                            <strong class="o_kanban_record_title">
+                                                <field name="name"/>
+                                            </strong>
+                                        </div>
+                                        <div class="o_kanban_record_body">
+                                            <div t-if="record.cost_type.raw_value">
+                                                Type: <field name="cost_type"/>
+                                            </div>
+                                            <div t-if="record.duration_months.raw_value">
+                                                Duration: <field name="duration_months"/> months
+                                            </div>
+                                            <div t-if="record.recognition_method.raw_value">
+                                                Method: <field name="recognition_method"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="o_kanban_record_bottom">
+                                        <div class="oe_kanban_bottom_left">
+                                            <span class="o_kanban_record_subtitle">
+                                                <field name="total_prepaid_record_count"/> Total Records
+                                            </span>
+                                            <div t-if="record.prepaid_employee_record_count.raw_value > 0">
+                                                <span class="o_kanban_record_subtitle">
+                                                    <field name="prepaid_employee_record_count"/> Employee
+                                                </span>
+                                            </div>
+                                            <div t-if="record.prepaid_non_employee_record_count.raw_value > 0">
+                                                <span class="o_kanban_record_subtitle">
+                                                    <field name="prepaid_non_employee_record_count"/> Non-Employee
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div class="oe_kanban_bottom_right">
+                                            <span t-if="!record.active.raw_value" class="badge badge-secondary">Inactive</span>
+                                            <span t-if="record.active.raw_value" class="badge badge-success">Active</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <!-- Actions -->
+        <record id="action_prepaid_cost_model" model="ir.actions.act_window">
+            <field name="name">Prepaid Cost Models</field>
+            <field name="res_model">prepaid.cost.model</field>
+            <field name="view_mode">list,form,kanban</field>
+            <field name="context">{'search_default_active': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first Prepaid Cost Model!
+                </p>
+                <p>
+                    Prepaid Cost Models define how prepaid costs should be recognized over time.
+                    They specify the accounts, duration, recognition method, and cost type (employee, non-employee, or both).
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

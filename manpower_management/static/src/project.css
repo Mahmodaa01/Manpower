@@ -1,0 +1,83 @@
+.grey-badge {
+  background-color: #edeef2 !important;
+  color: #0a0a0a !important;
+  padding: 2px 8px !important;
+  border-radius: 5px !important;
+}
+
+.green-badge {
+  background-color: #ddfce8 !important;
+  color: #065f46 !important;
+  padding: 4px 16px !important;
+  border: 1px solid #bbf7d0 !important;
+  border-radius: 9999px !important;
+}
+
+.orange-badge {
+  background-color: #ffedd5 !important;
+  color: #9a3412 !important;
+  padding: 4px 16px !important;
+  border: 1px solid #fed7aa !important;
+  border-radius: 9999px !important;
+}
+
+.red-badge {
+  background-color: #fee2e2 !important;
+  color: #991b1b !important;
+  padding: 4px 16px !important;
+  border: 1px solid #fecaca !important;
+  border-radius: 9999px !important;
+}
+
+.manpower_project article.o_kanban_record {
+  margin-bottom: 1.5rem !important; /* Add margin to bottom of each card to separate them */
+  border-radius: calc(0.625rem + 4px) !important; /* Add border radius to each card */
+  padding: 1.25rem !important;
+}
+
+.manpower_project .title-text {
+  max-width: 100%;
+  font-size: 1.25rem;
+  font-weight: 600 !important;
+  line-height: 1.25;
+  color: var(--heading-color);
+  /* color: #0a0a0a; */
+  margin-bottom: 1rem;
+  min-height: 1.5rem;
+  max-height: 3.5rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2; /* Limits text to two lines */
+  -webkit-box-orient: vertical; /* Ensures text flows vertically */
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.manpower_project .card-data-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  color: var(--text-muted);
+  /* color: #717182; */
+  margin-bottom: 0.875rem !important;
+}
+
+.manpower_project .card-data-row .po-number {
+  font-size: 0.75rem !important;
+}
+
+.manpower_project .days-to-expiration {
+  margin-top: 1.125rem !important;
+}
+
+.kanban-hover-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border-radius: 8px;
+  padding: 12px;
+  background-color: var(--background-color); /* Theme-safe */
+}
+
+/* Hover effect */
+.kanban-hover-card:hover {
+  transform: translateY(-1px); /* Slight lift */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}

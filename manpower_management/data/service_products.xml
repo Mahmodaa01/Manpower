@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Service Products for Manpower Management -->
+        <record id="product_software_developer" model="product.product">
+            <field name="name">Software Developer Service</field>
+            <field name="type">service</field>
+            <field name="categ_id" ref="product.product_category_all"/>
+            <field name="list_price">75.00</field>
+            <field name="standard_price">50.00</field>
+            <field name="description">Professional software development services</field>
+            <field name="default_code">DEV-SRV</field>
+        </record>
+        
+        <record id="product_project_manager" model="product.product">
+            <field name="name">Project Manager Service</field>
+            <field name="type">service</field>
+            <field name="categ_id" ref="product.product_category_all"/>
+            <field name="list_price">100.00</field>
+            <field name="standard_price">70.00</field>
+            <field name="description">Project management and coordination services</field>
+            <field name="default_code">PM-SRV</field>
+        </record>
+        
+        <record id="product_qa_engineer" model="product.product">
+            <field name="name">QA Engineer Service</field>
+            <field name="type">service</field>
+            <field name="categ_id" ref="product.product_category_all"/>
+            <field name="list_price">65.00</field>
+            <field name="standard_price">45.00</field>
+            <field name="description">Quality assurance and testing services</field>
+            <field name="default_code">QA-SRV</field>
+        </record>
+        
+        <record id="product_ui_ux_designer" model="product.product">
+            <field name="name">UI/UX Designer Service</field>
+            <field name="type">service</field>
+            <field name="categ_id" ref="product.product_category_all"/>
+            <field name="list_price">80.00</field>
+            <field name="standard_price">55.00</field>
+            <field name="description">User interface and user experience design services</field>
+            <field name="default_code">UI-SRV</field>
+        </record>
+        
+        <record id="product_devops_engineer" model="product.product">
+            <field name="name">DevOps Engineer Service</field>
+            <field name="type">service</field>
+            <field name="categ_id" ref="product.product_category_all"/>
+            <field name="list_price">85.00</field>
+            <field name="standard_price">60.00</field>
+            <field name="description">DevOps and infrastructure management services</field>
+            <field name="default_code">DEVOPS-SRV</field>
+        </record>
+    </data>
+</odoo> 

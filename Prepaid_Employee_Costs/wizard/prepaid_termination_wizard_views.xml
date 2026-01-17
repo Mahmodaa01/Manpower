@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Prepaid Termination Wizard Form View -->
+        <record id="view_prepaid_termination_wizard_form" model="ir.ui.view">
+            <field name="name">prepaid.termination.wizard.form</field>
+            <field name="model">prepaid.termination.wizard</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Stop Recognition">
+                    <group>
+                        <group>
+                            <field name="prepaid_record_id" readonly="1" invisible="not prepaid_record_id"/>
+                            <field name="prepaid_non_employee_record_id" readonly="1" invisible="not prepaid_non_employee_record_id"/>
+                            <field name="remaining_amount" readonly="1"/>
+                            <field name="termination_date"/>
+                        </group>
+                        <group>
+                            <field name="termination_reason"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="action_terminate" type="object" string="Stop Recognition" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <!-- Prepaid Termination Wizard Action -->
+        <record id="action_prepaid_termination_wizard" model="ir.actions.act_window">
+            <field name="name">Stop Recognition</field>
+            <field name="res_model">prepaid.termination.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+    </data>
+</odoo>

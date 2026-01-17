@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- Server Action for Monthly Recognition -->
+        <record id="ir_actions_server_monthly_recognition" model="ir.actions.server">
+            <field name="name">Prepaid Employee Costs: Monthly Recognition</field>
+            <field name="model_id" ref="model_prepaid_employee_record"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_monthly_recognition()</field>
+            <field name="usage">ir_cron</field>
+        </record>
+
+        <!-- Cron Job for Daily Recognition -->
+        <record id="ir_cron_monthly_recognition" model="ir.cron">
+            <field name="ir_actions_server_id" ref="ir_actions_server_monthly_recognition"/>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="nextcall" eval="(DateTime.now() + timedelta(days=1)).replace(hour=0, minute=0, second=0)"/>
+            <field name="active">True</field>
+            <field name="user_id" ref="base.user_root"/>
+        </record>
+
+    </data>
+</odoo>

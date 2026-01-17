@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hr_employee_form_manpower" model="ir.ui.view">
+        <field name="name">hr.employee.form.manpower</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form" />
+        <field name="arch" type="xml">
+            <field name="job_id" position="after">
+                <field name="current_project_id" />
+                <field name="is_assigned" />
+                <field name="available" />
+            </field>
+        </field>
+    </record>
+
+    <!-- Custom list view for manpower management -->
+    <record id="view_hr_employee_list_manpower" model="ir.ui.view">
+        <field name="name">hr.employee.list.manpower</field>
+        <field name="model">hr.employee</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name" />
+                <field name="job_id" />
+                <field name="department_id" />
+                <field name="current_project_id" />
+                <field name="is_assigned" widget="boolean_toggle" />
+                <field name="available" widget="boolean_toggle" />
+            </list>
+        </field>
+    </record>
+
+    <!-- Standalone view for assigned employees only -->
+    <record id="view_hr_employee_list_assigned" model="ir.ui.view">
+        <field name="name">hr.employee.list.assigned</field>
+        <field name="model">hr.employee</field>
+        <field name="arch" type="xml">
+            <list string="Assigned Employees">
+                <field name="name" />
+                <field name="job_id" />
+                <field name="department_id" />
+                <field name="current_project_id" />
+                <field name="is_assigned" widget="boolean_toggle" />
+                <field name="available" widget="boolean_toggle" />
+            </list>
+        </field>
+    </record>
+
+
+    <record id="view_hr_employee_search_assigned" model="ir.ui.view">
+        <field name="name">hr.employee.search.assigned</field>
+        <field name="model">hr.employee</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="job_id" />
+                <field name="department_id" />
+                <field name="current_project_id" />
+                <filter string="Assigned" name="assigned" domain="[('is_assigned', '=', True)]" />
+                <filter string="Available" name="available" domain="[('available', '=', True)]" />
+                <filter string="Not Available" name="not_available"
+                    domain="[('available', '=', False)]" />
+                <group expand="0" string="Group By">
+                    <filter string="Job Position" name="job_position"
+                        context="{'group_by': 'job_id'}" />
+                    <filter string="Department" name="department"
+                        context="{'group_by': 'department_id'}" />
+                    <filter string="Availability" name="availability"
+                        context="{'group_by': 'available'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+
+</odoo> 

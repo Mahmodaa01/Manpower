@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Demo Service Products -->
+        <record id="product_cleaner_service" model="product.product">
+            <field name="name">Cleaner Service</field>
+            <field name="type">service</field>
+            <field name="list_price">200.00</field>
+            <field name="standard_price">150.00</field>
+            <field name="default_code">CLEAN001</field>
+            <field name="description">Professional cleaning service per day</field>
+        </record>
+
+        <record id="product_driver_service" model="product.product">
+            <field name="name">Driver Service</field>
+            <field name="type">service</field>
+            <field name="list_price">300.00</field>
+            <field name="standard_price">250.00</field>
+            <field name="default_code">DRIVE001</field>
+            <field name="description">Professional driver service per day</field>
+        </record>
+
+        <record id="product_security_service" model="product.product">
+            <field name="name">Security Service</field>
+            <field name="type">service</field>
+            <field name="list_price">400.00</field>
+            <field name="standard_price">350.00</field>
+            <field name="default_code">SEC001</field>
+            <field name="description">Security guard service per day</field>
+        </record>
+
+        <!-- Demo Job Positions -->
+        <record id="job_cleaner" model="hr.job">
+            <field name="name">Cleaner</field>
+            <field name="description">Professional cleaning staff</field>
+        </record>
+
+        <record id="job_driver" model="hr.job">
+            <field name="name">Driver</field>
+            <field name="description">Professional driver</field>
+        </record>
+
+        <record id="job_security" model="hr.job">
+            <field name="name">Security Guard</field>
+            <field name="description">Security personnel</field>
+        </record>
+
+        <!-- Demo Employees -->
+        <record id="employee_ahmed_cleaner" model="hr.employee">
+            <field name="name">Ahmed Cleaner</field>
+            <field name="job_id" ref="job_cleaner"/>
+            <field name="work_email">ahmed.cleaner@example.com</field>
+            <field name="work_phone">+971501234567</field>
+        </record>
+
+        <record id="employee_salma_driver" model="hr.employee">
+            <field name="name">Salma Driver</field>
+            <field name="job_id" ref="job_driver"/>
+            <field name="work_email">salma.driver@example.com</field>
+            <field name="work_phone">+971507654321</field>
+        </record>
+
+        <record id="employee_omar_security" model="hr.employee">
+            <field name="name">Omar Security</field>
+            <field name="job_id" ref="job_security"/>
+            <field name="work_email">omar.security@example.com</field>
+            <field name="work_phone">+971509876543</field>
+        </record>
+
+        <!-- Demo Clients -->
+        <record id="client_company_a" model="res.partner">
+            <field name="name">Company A</field>
+            <field name="is_company">True</field>
+            <field name="street">123 Business Street</field>
+            <field name="city">Dubai</field>
+            <field name="country_id" ref="base.ae"/>
+            <field name="phone">+97141234567</field>
+            <field name="email">info@companya.ae</field>
+        </record>
+
+        <record id="client_company_b" model="res.partner">
+            <field name="name">Company B</field>
+            <field name="is_company">True</field>
+            <field name="street">456 Corporate Avenue</field>
+            <field name="city">Abu Dhabi</field>
+            <field name="country_id" ref="base.ae"/>
+            <field name="phone">+97129876543</field>
+            <field name="email">contact@companyb.ae</field>
+        </record>
+
+        <!-- Demo Assignments -->
+        <record id="assignment_ahmed_company_a" model="employee.assignment">
+            <field name="employee_id" ref="employee_ahmed_cleaner"/>
+            <field name="partner_id" ref="client_company_a"/>
+            <field name="product_id" ref="product_cleaner_service"/>
+            <field name="start_date" eval="(DateTime.today() - relativedelta(days=5)).strftime('%Y-%m-%d')"/>
+            <field name="end_date" eval="(DateTime.today() + relativedelta(days=25)).strftime('%Y-%m-%d')"/>
+            <field name="billing_type">daily</field>
+            <field name="quantity">30</field>
+            <field name="state">confirmed</field>
+        </record>
+
+        <record id="assignment_salma_company_b" model="employee.assignment">
+            <field name="employee_id" ref="employee_salma_driver"/>
+            <field name="partner_id" ref="client_company_b"/>
+            <field name="product_id" ref="product_driver_service"/>
+            <field name="start_date" eval="(DateTime.today() - relativedelta(days=10)).strftime('%Y-%m-%d')"/>
+            <field name="end_date" eval="(DateTime.today() + relativedelta(days=20)).strftime('%Y-%m-%d')"/>
+            <field name="billing_type">daily</field>
+            <field name="quantity">30</field>
+            <field name="state">confirmed</field>
+        </record>
+
+    </data>
+</odoo> 

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_assignment_invoice_wizard" model="ir.ui.view">
+        <field name="name">assignment.invoice.wizard.form</field>
+        <field name="model">assignment.invoice.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Generate Assignment Invoices">
+                <footer>
+                    <button name="action_generate_invoices" type="object" string="Generate Invoices" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_assignment_invoice_wizard" model="ir.actions.act_window">
+        <field name="name">Generate Assignment Invoices</field>
+        <field name="res_model">assignment.invoice.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    <!-- <act_window id="act_generate_assignment_invoices" name="Generate Assignment Invoices" res_model="assignment.invoice.wizard" src_model="employee.assignment" view_mode="form" target="new"/> -->
+</odoo> 

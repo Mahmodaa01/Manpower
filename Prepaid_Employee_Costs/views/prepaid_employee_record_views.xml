@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Prepaid Employee Record Tree View -->
+        <record id="view_prepaid_employee_record_tree" model="ir.ui.view">
+            <field name="name">prepaid.employee.record.tree</field>
+            <field name="model">prepaid.employee.record</field>
+            <field name="type">list</field>
+            <field name="arch" type="xml">
+                <list string="Prepaid Employee Records">
+                    <field name="name"/>
+                    <field name="employee_id"/>
+                    <field name="department_id"/>
+                    <field name="vendor_id"/>
+                    <field name="model_id"/>
+                    <field name="total_amount"/>
+                    <field name="recognized_amount"/>
+                    <field name="remaining_amount"/>
+                    <field name="progress_percentage" widget="progressbar"/>
+                    <field name="state" decoration-success="state == 'completed'" decoration-info="state == 'running'" decoration-warning="state == 'paused'" decoration-danger="state == 'stopped'"/>
+                    <field name="start_date"/>
+                    <field name="end_date"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Prepaid Employee Record Form View -->
+        <record id="view_prepaid_employee_record_form" model="ir.ui.view">
+            <field name="name">prepaid.employee.record.form</field>
+            <field name="model">prepaid.employee.record</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Prepaid Employee Record">
+                    <header>
+                        <button name="action_start_recognition" type="object" string="Start Recognition" class="btn-primary" invisible="state != 'draft'"/>
+                        <button name="action_resume_recognition" type="object" string="Resume" class="btn-primary" invisible="state != 'paused'"/>
+                        <button name="action_stop_recognition" type="object" string="Stop Recognition" class="btn-warning" invisible="state not in ['running', 'paused']"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,running,completed"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_view_recognition_entries" type="object" class="oe_stat_button" icon="fa-list">
+                                <field name="recognition_count" widget="statinfo" string="Recognition Entries"/>
+                            </button>
+
+                        </div>
+                        
+
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="employee_id" readonly="1"/>
+                                <field name="department_id" readonly="1"/>
+                                <field name="model_id" readonly="1"/>
+                                <field name="vendor_id" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="total_amount" readonly="1"/>
+                                <field name="monthly_amount" readonly="1"/>
+                                <field name="recognized_amount" readonly="1"/>
+                                <field name="remaining_amount" readonly="1"/>
+                            </group>
+                        </group>
+                        
+                        <group>
+                            <group>
+                            </group>
+                        </group>
+                        
+                        <!-- Fix Over-Recognition Button -->
+                        <div class="alert alert-warning" role="alert" invisible="recognized_amount &lt;= total_amount">
+                            <strong>Over-Recognition Detected!</strong>
+                            <p>Recognized amount (recognized_amount) is greater than total amount (total_amount).</p>
+                            <button name="action_fix_over_recognition" type="object" string="Fix Over-Recognition" class="btn btn-warning"/>
+                        </div>
+                        
+                        <group>
+                            <group>
+                                <field name="start_date" readonly="1"/>
+                                <field name="end_date" readonly="1"/>
+                                <field name="last_recognition_date" readonly="1"/>
+                                <field name="months_remaining" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="progress_percentage" widget="progressbar" readonly="1"/>
+                            </group>
+                        </group>
+                        <group invisible="not early_termination">
+                            <group>
+                                <field name="early_termination" readonly="1"/>
+                                <field name="termination_date" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="termination_reason" readonly="1"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Recognition Entries" name="recognition_entries">
+                                <field name="filtered_recognition_move_ids" readonly="1">
+                                    <list>
+                                        <field name="name"/>
+                                        <field name="date"/>
+                                        <field name="amount_total"/>
+                                        <field name="state"/>
+                                        <field name="ref"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="Vendor Bill" name="vendor_bill">
+                                <field name="vendor_bill_id" readonly="1">
+                                    <form>
+                                        <group>
+                                            <group>
+                                                <field name="name"/>
+                                                <field name="partner_id"/>
+                                                <field name="invoice_date"/>
+                                                <field name="amount_total"/>
+                                            </group>
+                                            <group>
+                                                <field name="state"/>
+                                                <field name="ref"/>
+                                            </group>
+                                        </group>
+                                    </form>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter/>
+
+                </form>
+            </field>
+        </record>
+
+        <!-- Prepaid Employee Record Search View -->
+        <record id="view_prepaid_employee_record_search" model="ir.ui.view">
+            <field name="name">prepaid.employee.record.search</field>
+            <field name="model">prepaid.employee.record</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Prepaid Employee Records">
+                    <field name="name"/>
+                    <field name="employee_id"/>
+                    <field name="department_id"/>
+                    <field name="vendor_id"/>
+                    <field name="model_id"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <separator/>
+                    <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                    <filter string="Running" name="running" domain="[('state', '=', 'running')]"/>
+                    <filter string="Paused" name="paused" domain="[('state', '=', 'paused')]"/>
+                    <filter string="Completed" name="completed" domain="[('state', '=', 'completed')]"/>
+                    <filter string="Stopped" name="stopped" domain="[('state', '=', 'stopped')]"/>
+                    <filter string="Cancelled" name="cancelled" domain="[('state', '=', 'cancelled')]"/>
+                    <separator/>
+                    <filter string="Early Termination" name="early_termination" domain="[('early_termination', '=', True)]"/>
+                    <separator/>
+                    <filter string="This Month" name="this_month" domain="[('start_date', '>=', (context_today() - relativedelta(months=1)).strftime('%Y-%m-01')), ('start_date', '&lt;', (context_today() + relativedelta(months=1)).strftime('%Y-%m-01'))]"/>
+                    <filter string="This Year" name="this_year" domain="[('start_date', '>=', (context_today() - relativedelta(years=1)).strftime('%Y-01-01')), ('start_date', '&lt;', (context_today() + relativedelta(years=1)).strftime('%Y-01-01'))]"/>
+                    <group expand="0" string="Group By">
+                        <filter string="Employee" name="employee" context="{'group_by': 'employee_id'}"/>
+                        <filter string="Department" name="department" context="{'group_by': 'department_id'}"/>
+                        <filter string="Model" name="model" context="{'group_by': 'model_id'}"/>
+                        <filter string="Vendor" name="vendor" context="{'group_by': 'vendor_id'}"/>
+                        <filter string="State" name="state" context="{'group_by': 'state'}"/>
+                        <filter string="Company" name="company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Prepaid Employee Record Kanban View -->
+        <record id="view_prepaid_employee_record_kanban" model="ir.ui.view">
+            <field name="name">prepaid.employee.record.kanban</field>
+            <field name="model">prepaid.employee.record</field>
+            <field name="type">kanban</field>
+            <field name="arch" type="xml">
+                <kanban string="Prepaid Employee Records">
+                    <field name="name"/>
+                    <field name="employee_id"/>
+                    <field name="vendor_id"/>
+                    <field name="total_amount"/>
+                    <field name="recognized_amount"/>
+                    <field name="remaining_amount"/>
+                    <field name="progress_percentage"/>
+                    <field name="state"/>
+                    <field name="start_date"/>
+                    <field name="end_date"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_card oe_kanban_global_click">
+                                <div class="oe_kanban_content">
+                                    <div class="o_kanban_record_top">
+                                        <div class="o_kanban_record_headings">
+                                            <strong class="o_kanban_record_title">
+                                                <field name="name"/>
+                                            </strong>
+                                        </div>
+                                        <div class="o_kanban_record_body">
+                                            <div>
+                                                Employee: <field name="employee_id"/>
+                                            </div>
+                                            <div>
+                                                Vendor: <field name="vendor_id"/>
+                                            </div>
+                                            <div>
+                                                Amount: <field name="total_amount"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="o_kanban_record_bottom">
+                                        <div class="oe_kanban_bottom_left">
+                                            <span class="o_kanban_record_subtitle">
+                                                <field name="recognized_amount"/> / <field name="total_amount"/>
+                                            </span>
+                                        </div>
+                                        <div class="oe_kanban_bottom_right">
+                                            <span t-if="record.state.raw_value == 'draft'" class="badge badge-secondary">Draft</span>
+                                            <span t-if="record.state.raw_value == 'running'" class="badge badge-info">Running</span>
+                                            <span t-if="record.state.raw_value == 'paused'" class="badge badge-warning">Paused</span>
+                                            <span t-if="record.state.raw_value == 'completed'" class="badge badge-success">Completed</span>
+                                            <span t-if="record.state.raw_value == 'stopped'" class="badge badge-danger">Stopped</span>
+                                            <span t-if="record.state.raw_value == 'cancelled'" class="badge badge-secondary">Cancelled</span>
+                                        </div>
+                                    </div>
+                                    <div class="oe_kanban_record_progress">
+                                        <div class="o_kanban_progressbar">
+                                            <div class="o_kanban_progressbar_fill" t-att-style="'width: ' + record.progress_percentage.raw_value + '%'"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <!-- Actions -->
+        <record id="action_prepaid_employee_record_list" model="ir.actions.act_window">
+            <field name="name">Prepaid Employee Records</field>
+            <field name="res_model">prepaid.employee.record</field>
+            <field name="view_mode">list,form</field>
+            <field name="target">current</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first Prepaid Employee Record!
+                </p>
+                <p>
+                    Prepaid Employee Records track the recognition of employee costs over time.
+                    They are automatically created when posting vendor bills with prepaid employee costs.
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

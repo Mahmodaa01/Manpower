@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_employee_assignment" model="ir.actions.act_window">
+        <field name="name">Assignments</field>
+        <field name="res_model">employee.assignment</field>
+        <field name="view_mode">list,form,kanban</field>
+        <field name="context">{'search_default_confirmed': 1}</field>
+    </record>
+
+    <!-- Custom action for assigned employees only -->
+    <record id="action_hr_employee_assigned" model="ir.actions.act_window">
+        <field name="name">Assigned Employees</field>
+        <field name="res_model">hr.employee</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_hr_employee_list_manpower')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('hr.view_employee_form')})]" />
+        <field name="context">{'search_default_assigned': 1, 'create': False}</field>
+        <field name="domain">[('is_assigned', '=', True)]</field>
+    </record>
+
+    <!-- Custom action for clients with assigned employees only -->
+    <record id="action_res_partner_clients" model="ir.actions.act_window">
+        <field name="name">Clients with Employees</field>
+        <field name="view_id" ref="view_res_partner_list_clients" />
+        <field name="search_view_id" ref="view_res_partner_search_clients" />
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_with_employees': 1}</field>
+        <field name="domain">[('is_company', '=', True), ('assigned_employees_count', '>', 0)]</field>
+    </record>
+    <!-- Dashboard Action -->
+    <record id="action_manpower_dashboard" model="ir.actions.act_window">
+        <field name="name">Dashboard</field>
+        <field name="res_model">manpower.dashboard</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+    </record>
+
+    <menuitem id="menu_manpower_root" name="Manpower Management" sequence="10"
+        web_icon="manpower_management,static/description/icon.png" />
+
+    <menuitem id="menu_manpower_project" name="Projects" parent="menu_manpower_root"
+        action="action_manpower_project" sequence="1" />
+    <menuitem id="menu_manpower_employee" name="Employees" parent="menu_manpower_root"
+        action="action_hr_employee_assigned" sequence="2" />
+    <menuitem id="menu_manpower_client" name="Clients" parent="menu_manpower_root"
+        action="action_res_partner_clients" sequence="3" />
+        <menuitem id="menu_manpower_dashboard" name="Dashboard" parent="menu_manpower_root"
+        action="action_manpower_dashboard" sequence="4" />
+    <!-- <menuitem id="menu_manpower_assignment" name="Assignments" parent="menu_manpower_root"
+        action="action_employee_assignment" /> -->
+</odoo> 

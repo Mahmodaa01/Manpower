@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_manpower_dashboard_graph" model="ir.ui.view">
+        <field name="name">manpower.dashboard.graph</field>
+        <field name="model">manpower.dashboard.jobrole</field>
+        <field name="arch" type="xml">
+            <graph type="bar">
+                <field name="job_id"/>
+                <field name="total_revenue"/>
+            </graph>
+        </field>
+    </record>
+    <record id="action_manpower_dashboard_graph" model="ir.actions.act_window">
+        <field name="name">Revenue per Job Role</field>
+        <field name="res_model">manpower.dashboard.jobrole</field>
+        <field name="view_mode">graph</field>
+    </record>
+    <menuitem id="menu_manpower_dashboard_graph" name="Revenue per Job Role" parent="menu_manpower_root" action="action_manpower_dashboard_graph"/>
+</odoo> 

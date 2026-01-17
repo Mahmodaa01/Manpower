@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Report Action -->
+        <record id="action_prepaid_employee_costs_report" model="ir.actions.report">
+            <field name="name">Prepaid Employee Costs Report</field>
+            <field name="model">prepaid.employee.record</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">IH_Prepaid_Employee_Costs.prepaid_employee_costs_report</field>
+            <field name="report_file">IH_Prepaid_Employee_Costs.prepaid_employee_costs_report</field>
+            <field name="binding_model_id" ref="model_prepaid_employee_record"/>
+            <field name="binding_type">report</field>
+        </record>
+
+        <!-- Report Template -->
+        <template id="prepaid_employee_costs_report">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="web.external_layout">
+                        <div class="page">
+                            <div class="oe_structure"/>
+                            
+                            <div class="row">
+                                <div class="col-12">
+                                    <h2>Prepaid Employee Costs Report</h2>
+                                </div>
+                            </div>
+
+                            <div class="row mt16">
+                                <div class="col-6">
+                                    <strong>Employee:</strong>
+                                    <span t-field="doc.employee_id"/>
+                                </div>
+                                <div class="col-6">
+                                    <strong>Department:</strong>
+                                    <span t-field="doc.department_id"/>
+                                </div>
+                            </div>
+
+                            <div class="row mt8">
+                                <div class="col-6">
+                                    <strong>Vendor:</strong>
+                                    <span t-field="doc.vendor_id"/>
+                                </div>
+                                <div class="col-6">
+                                    <strong>Model:</strong>
+                                    <span t-field="doc.model_id"/>
+                                </div>
+                            </div>
+
+                            <div class="row mt8">
+                                <div class="col-6">
+                                    <strong>Start Date:</strong>
+                                    <span t-field="doc.start_date"/>
+                                </div>
+                                <div class="col-6">
+                                    <strong>End Date:</strong>
+                                    <span t-field="doc.end_date"/>
+                                </div>
+                            </div>
+
+                            <div class="row mt8">
+                                <div class="col-6">
+                                    <strong>Status:</strong>
+                                    <span t-field="doc.state"/>
+                                </div>
+                                <div class="col-6">
+                                    <strong>Progress:</strong>
+                                    <span t-field="doc.progress_percentage"/>%
+                                </div>
+                            </div>
+
+                            <div class="row mt16">
+                                <div class="col-12">
+                                    <table class="table table-sm">
+                                        <thead>
+                                            <tr>
+                                                <th>Total Amount</th>
+                                                <th>Monthly Recognition</th>
+                                                <th>Recognized Amount</th>
+                                                <th>Remaining Amount</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td t-field="doc.total_amount"/>
+                                                <td t-field="doc.monthly_amount"/>
+                                                <td t-field="doc.recognized_amount"/>
+                                                <td t-field="doc.remaining_amount"/>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div class="row mt16" t-if="doc.recognition_move_ids">
+                                <div class="col-12">
+                                    <h4>Recognition Entries</h4>
+                                    <table class="table table-sm">
+                                        <thead>
+                                            <tr>
+                                                <th>Date</th>
+                                                <th>Reference</th>
+                                                <th>Amount</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <t t-foreach="doc.recognition_move_ids" t-as="move">
+                                                <tr>
+                                                    <td t-field="move.date"/>
+                                                    <td t-field="move.ref"/>
+                                                    <td t-field="move.amount_total"/>
+                                                    <td t-field="move.state"/>
+                                                </tr>
+                                            </t>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div class="row mt16" t-if="doc.early_termination">
+                                <div class="col-12">
+                                    <h4>Early Termination</h4>
+                                    <div class="row">
+                                        <div class="col-6">
+                                            <strong>Termination Date:</strong>
+                                            <span t-field="doc.termination_date"/>
+                                        </div>
+                                    </div>
+                                    <div class="row mt8">
+                                        <div class="col-12">
+                                            <strong>Reason:</strong>
+                                            <span t-field="doc.termination_reason"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+
+        <!-- Summary Report Action -->
+        <record id="action_prepaid_employee_costs_summary_report" model="ir.actions.report">
+            <field name="name">Prepaid Employee Costs Summary Report</field>
+            <field name="model">prepaid.employee.record</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">IH_Prepaid_Employee_Costs.prepaid_employee_costs_summary_report</field>
+            <field name="report_file">IH_Prepaid_Employee_Costs.prepaid_employee_costs_summary_report</field>
+            <field name="binding_model_id" ref="model_prepaid_employee_record"/>
+            <field name="binding_type">report</field>
+        </record>
+
+        <!-- Summary Report Template -->
+        <template id="prepaid_employee_costs_summary_report">
+            <t t-call="web.html_container">
+                <div class="page">
+                    <div class="oe_structure"/>
+                    
+                    <div class="row">
+                        <div class="col-12">
+                            <h2>Prepaid Employee Costs Summary Report</h2>
+                        </div>
+                    </div>
+
+                    <div class="row mt16">
+                        <div class="col-12">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Employee</th>
+                                        <th>Department</th>
+                                        <th>Vendor</th>
+                                        <th>Model</th>
+                                        <th>Start Date</th>
+                                        <th>End Date</th>
+                                        <th>Amount</th>
+                                        <th>Monthly Recognition</th>
+                                        <th>Remaining Balance</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="docs" t-as="doc">
+                                        <tr>
+                                            <td t-field="doc.employee_id"/>
+                                            <td t-field="doc.department_id"/>
+                                            <td t-field="doc.vendor_id"/>
+                                            <td t-field="doc.model_id"/>
+                                            <td t-field="doc.start_date"/>
+                                            <td t-field="doc.end_date"/>
+                                            <td t-field="doc.total_amount"/>
+                                            <td t-field="doc.monthly_amount"/>
+                                            <td t-field="doc.remaining_amount"/>
+                                            <td t-field="doc.state"/>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </t>
+        </template>
+
+    </data>
+</odoo>
+
+

@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_prepaid_cost_model_user,prepaid.cost.model.user,model_prepaid_cost_model,base.group_user,1,1,1,0
+access_prepaid_cost_model_manager,prepaid.cost.model.manager,model_prepaid_cost_model,base.group_user,1,1,1,1
+access_prepaid_employee_record_user,prepaid.employee.record.user,model_prepaid_employee_record,base.group_user,1,1,1,0
+access_prepaid_employee_record_manager,prepaid.employee.record.manager,model_prepaid_employee_record,base.group_user,1,1,1,1
+access_prepaid_employee_record_hr_manager,prepaid.employee.record.hr_manager,model_prepaid_employee_record,base.group_user,1,1,1,1
+access_prepaid_non_employee_record_user,prepaid.non.employee.record.user,model_prepaid_non_employee_record,base.group_user,1,1,1,0
+access_prepaid_non_employee_record_manager,prepaid.non.employee.record.manager,model_prepaid_non_employee_record,base.group_user,1,1,1,1
+access_prepaid_termination_wizard_user,prepaid.termination.wizard.user,model_prepaid_termination_wizard,base.group_user,1,1,1,0
+access_fix_over_recognition_wizard_user,fix.over.recognition.wizard.user,model_fix_over_recognition_wizard,base.group_user,1,1,1,1

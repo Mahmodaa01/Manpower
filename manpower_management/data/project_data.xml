@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Sample Project Tags -->
+        <record id="project_tag_urgent" model="project.tag">
+            <field name="name">Urgent</field>
+            <field name="color">1</field>
+        </record>
+        
+        <record id="project_tag_high_priority" model="project.tag">
+            <field name="name">High Priority</field>
+            <field name="color">2</field>
+        </record>
+        
+        <record id="project_tag_ongoing" model="project.tag">
+            <field name="name">Ongoing</field>
+            <field name="color">3</field>
+        </record>
+        
+        <record id="project_tag_completed" model="project.tag">
+            <field name="name">Completed</field>
+            <field name="color">4</field>
+        </record>
+        
+        <!-- Sample PO Numbers for testing -->
+        <record id="po_number_001" model="project_po_number">
+            <field name="name">PO-001</field>
+        </record>
+        
+        <record id="po_number_002" model="project_po_number">
+            <field name="name">PO-002</field>
+        </record>
+        
+        <record id="po_number_003" model="project_po_number">
+            <field name="name">PO-003</field>
+        </record>
+    </data>
+</odoo>

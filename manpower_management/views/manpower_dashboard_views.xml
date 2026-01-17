@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Dashboard Form View -->
+    <record id="view_manpower_dashboard_form" model="ir.ui.view">
+        <field name="name">manpower.dashboard.form</field>
+        <field name="model">manpower.dashboard</field>
+        <field name="arch" type="xml">
+            <form string="Manpower Management Dashboard">
+                <header>
+                    <button name="action_refresh_dashboard" type="object" string="Refresh Dashboard"
+                        class="oe_highlight" />
+                </header>
+                <sheet>
+                    <!-- Hidden fields for data -->
+                    <field name="top_employees_data" invisible="1"/>
+                    <field name="top_job_titles_data" invisible="1"/>
+                    <field name="top_clients_data" invisible="1"/>
+                    
+                    <!-- Display fields for rendering -->
+                    <field name="top_employees_display" invisible="1"/>
+                    <field name="top_job_titles_display" invisible="1"/>
+                    <field name="top_clients_display" invisible="1"/>
+                    
+                    <div class="row">
+                        <!-- Statistics Cards -->
+                        <div class="col-12 col-md-6 col-lg-3 mb-3">
+                            <div class="card">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title text-primary">Total Employees</h5>
+                                    <h2 class="card-text text-primary"><field name="total_employees" nolabel="1" readonly="1"/></h2>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 col-lg-3 mb-3">
+                            <div class="card">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title text-success">Total Assignments</h5>
+                                    <h2 class="card-text text-success"><field name="total_assignments" nolabel="1" readonly="1"/></h2>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 col-lg-3 mb-3">
+                            <div class="card">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title text-info">Total Projects</h5>
+                                    <h2 class="card-text text-info"><field name="total_projects" nolabel="1" readonly="1"/></h2>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 col-lg-3 mb-3">
+                            <div class="card">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title text-warning">Total Clients</h5>
+                                    <h2 class="card-text text-warning"><field name="total_clients" nolabel="1" readonly="1"/></h2>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <!-- Assignment Status Cards -->
+                        <div class="col-12 col-md-4 mb-3">
+                            <div class="card">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title text-primary">Draft Assignments</h5>
+                                    <h3 class="card-text text-primary"><field name="draft_assignments" nolabel="1" readonly="1"/></h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-4 mb-3">
+                            <div class="card">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title text-warning">Active Assignments</h5>
+                                    <h3 class="card-text text-warning"><field name="active_assignments" nolabel="1" readonly="1"/></h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-4 mb-3">
+                            <div class="card">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title text-success">Completed Assignments</h5>
+                                    <h3 class="card-text text-success"><field name="completed_assignments" nolabel="1" readonly="1"/></h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <!-- Top Assigned Employees -->
+                        <div class="col-12 col-md-4 mb-3">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="card-title mb-0">
+                                        <i class="fa fa-users text-primary"></i> Top Assigned Employees
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <field name="top_employees_display" readonly="1"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Top Assigned Job Titles -->
+                        <div class="col-12 col-md-4 mb-3">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="card-title mb-0">
+                                        <i class="fa fa-briefcase text-success"></i> Top Job Titles
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <field name="top_job_titles_display" readonly="1"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Top Clients with Assignments -->
+                        <div class="col-12 col-md-4 mb-3">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="card-title mb-0">
+                                        <i class="fa fa-building text-info"></i> Top Clients
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <field name="top_clients_display" readonly="1"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Server Actions for Navigation -->
+    <record id="action_view_employee_assignments" model="ir.actions.server">
+        <field name="name">View Employee Assignments</field>
+        <field name="model_id" ref="model_employee_assignment"/>
+        <field name="binding_model_id" ref="model_manpower_dashboard"/>
+        <field name="state">code</field>
+        <field name="code">
+employee_id = env.context.get('employee_id')
+if employee_id:
+    action = {
+        'name': 'Employee Assignments',
+        'type': 'ir.actions.act_window',
+        'res_model': 'employee.assignment',
+        'view_mode': 'list,form',
+        'domain': [('assignment_lines.employee_id', '=', employee_id)],
+        'context': {'search_default_employee_id': employee_id},
+    }
+else:
+    action = {'type': 'ir.actions.act_window_close'}
+        </field>
+    </record>
+
+    <record id="action_view_assignments_by_job_title" model="ir.actions.server">
+        <field name="name">View Assignments by Job Title</field>
+        <field name="model_id" ref="model_employee_assignment"/>
+        <field name="binding_model_id" ref="model_manpower_dashboard"/>
+        <field name="state">code</field>
+        <field name="code">
+job_title = env.context.get('job_title')
+if job_title:
+    action = {
+        'name': f'Assignments - {job_title}',
+        'type': 'ir.actions.act_window',
+        'res_model': 'employee.assignment',
+        'view_mode': 'list,form',
+        'domain': [('assignment_lines.employee_id.job_id.name', '=', job_title)],
+    }
+else:
+    action = {'type': 'ir.actions.act_window_close'}
+        </field>
+    </record>
+
+    <record id="action_view_client_assignments" model="ir.actions.server">
+        <field name="name">View Client Assignments</field>
+        <field name="model_id" ref="model_employee_assignment"/>
+        <field name="binding_model_id" ref="model_manpower_dashboard"/>
+        <field name="state">code</field>
+        <field name="code">
+client_id = env.context.get('client_id')
+if client_id:
+    action = {
+        'name': 'Client Assignments',
+        'type': 'ir.actions.act_window',
+        'res_model': 'employee.assignment',
+        'view_mode': 'list,form',
+        'domain': [('partner_id', '=', client_id)],
+        'context': {'search_default_partner_id': client_id},
+    }
+else:
+    action = {'type': 'ir.actions.act_window_close'}
+        </field>
+    </record>
+
+    <record id="action_view_draft_assignments" model="ir.actions.server">
+        <field name="name">View Draft Assignments</field>
+        <field name="model_id" ref="model_employee_assignment"/>
+        <field name="binding_model_id" ref="model_manpower_dashboard"/>
+        <field name="state">code</field>
+        <field name="code">
+action = {
+    'name': 'Draft Assignments',
+    'type': 'ir.actions.act_window',
+    'res_model': 'employee.assignment',
+    'view_mode': 'list,form',
+    'domain': [('state', '=', 'draft')],
+}
+        </field>
+    </record>
+
+    <record id="action_view_active_assignments" model="ir.actions.server">
+        <field name="name">View Active Assignments</field>
+        <field name="model_id" ref="model_employee_assignment"/>
+        <field name="binding_model_id" ref="model_manpower_dashboard"/>
+        <field name="state">code</field>
+        <field name="code">
+action = {
+    'name': 'Active Assignments',
+    'type': 'ir.actions.act_window',
+    'res_model': 'employee.assignment',
+    'view_mode': 'list,form',
+    'domain': [('state', '=', 'confirmed')],
+}
+        </field>
+    </record>
+
+    <record id="action_view_completed_assignments" model="ir.actions.server">
+        <field name="name">View Completed Assignments</field>
+        <field name="model_id" ref="model_employee_assignment"/>
+        <field name="binding_model_id" ref="model_manpower_dashboard"/>
+        <field name="state">code</field>
+        <field name="code">
+action = {
+    'name': 'Completed Assignments',
+    'type': 'ir.actions.act_window',
+    'res_model': 'employee.assignment',
+    'view_mode': 'list,form',
+    'domain': [('state', '=', 'done')],
+}
+        </field>
+    </record>
+
+</odoo> 
